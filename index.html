@@ -1,0 +1,665 @@
+ <!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Для моей любимой ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(180deg,#030014,#16002b,#ff3d81);
+color:white;
+}
+
+
+/* Загрузка */
+.loader{
+position:fixed;
+inset:0;
+background:#030014;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:35px;
+z-index:9999;
+animation:load 3s forwards;
+}
+
+@keyframes load{
+0%,80%{opacity:1}
+100%{
+opacity:0;
+visibility:hidden;
+}
+}
+
+
+/* Звёзды */
+.star{
+position:fixed;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:shine 2s infinite;
+}
+
+@keyframes shine{
+50%{
+opacity:.2;
+}
+}
+
+
+/* Меню */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:center;
+gap:10px;
+padding:15px;
+background:rgba(0,0,0,.35);
+backdrop-filter:blur(10px);
+z-index:100;
+}
+
+
+nav button{
+border:0;
+padding:12px 18px;
+border-radius:30px;
+background:#ff4081;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+
+/* Страницы */
+
+.page{
+display:none;
+height:100vh;
+padding:120px 20px;
+text-align:center;
+}
+
+
+.active{
+display:block;
+}
+
+
+.card{
+max-width:700px;
+margin:auto;
+padding:35px;
+border-radius:30px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+box-shadow:0 0 40px #ff4081;
+}
+
+
+h1{
+font-size:45px;
+margin-bottom:20px;
+}
+
+
+p{
+font-size:22px;
+line-height:1.6;
+}
+
+
+.heart-big{
+font-size:100px;
+animation:pulse 2s infinite;
+}
+
+
+@keyframes pulse{
+50%{
+transform:scale(1.2);
+}
+}
+
+
+.button{
+margin-top:25px;
+padding:18px 40px;
+border:0;
+border-radius:50px;
+background:#ff1744;
+color:white;
+font-size:20px;
+cursor:pointer;
+}
+
+
+/* Сердца */
+
+.heart{
+position:fixed;
+top:-50px;
+font-size:30px;
+animation:fall 5s linear forwards;
+z-index:200;
+}
+
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div class="loader">
+❤️ Для моей любимой...
+</div>
+
+
+<nav>
+<button onclick="openPage('home')">🏠</button>
+<button onclick="openPage('love')">❤️</button>
+<button onclick="openPage('letter')">💌</button>
+<button onclick="openPage('final')">💍</button>
+</nav>
+
+
+<div id="home" class="page active">
+
+<div class="card">
+
+<div class="heart-big">
+❤️
+</div>
+
+<h1>Для моей любимой</h1>
+
+<p>
+Ты самое прекрасное, что есть в моей жизни.<br>
+Спасибо, что ты рядом ❤️
+</p>
+
+<button class="button" onclick="hearts()">
+Нажми сюда ❤️
+</button>
+
+</div>
+
+</div>
+
+
+<div id="love" class="page">
+
+<div class="card">
+
+<h1>❤️ Моя любовь</h1>
+
+<p>
+Я люблю твою улыбку 🌹<br>
+Люблю твой голос ❤️<br>
+Люблю каждый момент рядом с тобой ✨
+</p>
+
+</div>
+
+</div>
+ <div id="letter" class="page">
+
+<div class="card">
+
+<h1>💌 Моё письмо</h1>
+
+<p>
+Любимая ❤️<br><br>
+
+Спасибо, что ты есть в моей жизни.<br>
+Ты делаешь мои дни ярче и счастливее.<br><br>
+
+Я хочу всегда видеть твою улыбку,
+поддерживать тебя и создавать вместе
+много красивых воспоминаний 🌹
+</p>
+
+</div>
+
+</div>
+
+
+
+<div id="story" class="page">
+
+<div class="card">
+
+<h1>⏳ Наша история</h1>
+
+<p>
+✨ День, когда мы познакомились<br><br>
+
+❤️ Первый счастливый момент<br><br>
+
+🌹 Каждый день рядом с тобой становится особенным
+</p>
+
+</div>
+
+</div>
+
+
+
+<div id="final" class="page">
+
+<div class="card">
+
+<div class="heart-big">
+💍❤️
+</div>
+
+<h1>Будешь со мной всегда?</h1>
+
+<p>
+Я обещаю беречь тебя и делать тебя счастливой ❤️
+</p>
+
+<button class="button" onclick="celebrate()">
+ДА ❤️
+</button>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+// создаём звёзды
+
+for(let i=0;i<100;i++){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.top=Math.random()*100+"vh";
+
+s.style.animationDelay=Math.random()*3+"s";
+
+document.body.appendChild(s);
+
+}
+
+
+
+// переключение страниц
+
+function openPage(id){
+
+document.querySelectorAll(".page").forEach(function(x){
+
+x.classList.remove("active");
+
+});
+
+document.getElementById(id).classList.add("active");
+
+}
+
+
+
+// сердечки
+
+function hearts(){
+
+for(let i=0;i<70;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=(2+Math.random()*4)+"s";
+
+document.body.appendChild(h);
+
+
+setTimeout(()=>{
+
+h.remove();
+
+},5000);
+
+}
+
+}
+
+
+
+// финальный эффект
+
+function celebrate(){
+
+hearts();
+
+for(let i=0;i<40;i++){
+
+let r=document.createElement("div");
+
+r.innerHTML="🌹";
+
+r.style.position="fixed";
+
+r.style.left=Math.random()*100+"vw";
+
+r.style.top="-50px";
+
+r.style.fontSize="35px";
+
+r.style.animation="fall 5s linear";
+
+document.body.appendChild(r);
+
+
+setTimeout(()=>{
+
+r.remove();
+
+},5000);
+
+}
+
+}
+
+</script>
+ <style>
+
+/* Фото раздел */
+
+.photos{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-top:25px;
+}
+
+.photo{
+width:150px;
+height:150px;
+border-radius:25px;
+background:rgba(255,255,255,.2);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:50px;
+box-shadow:0 0 20px #ff4081;
+animation:float 3s infinite;
+}
+
+
+@keyframes float{
+
+50%{
+transform:translateY(-15px);
+}
+
+}
+
+
+/* метеоры */
+
+.meteor{
+position:fixed;
+width:4px;
+height:120px;
+background:white;
+transform:rotate(-45deg);
+animation:meteor 2s linear forwards;
+z-index:50;
+}
+
+
+@keyframes meteor{
+
+from{
+top:-100px;
+right:-100px;
+opacity:1;
+}
+
+to{
+top:100vh;
+right:100vw;
+opacity:0;
+}
+
+}
+
+
+
+/* музыка */
+
+.music{
+margin-top:20px;
+padding:15px 25px;
+border-radius:50px;
+background:#ff4081;
+border:0;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+</style>
+
+
+
+<div id="photos" class="page">
+
+<div class="card">
+
+<h1>📸 Наши моменты</h1>
+
+<p>
+Сюда можно добавить наши фотографии ❤️
+</p>
+
+
+<div class="photos">
+
+<div class="photo">❤️</div>
+
+<div class="photo">🌹</div>
+
+<div class="photo">✨</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+<button class="music" onclick="music()">
+🎵 Включить музыку
+</button>
+
+
+
+<audio id="song" loop>
+<!-- сюда можно добавить свою песню -->
+</audio>
+
+
+
+<script>
+
+
+// метеоры
+
+setInterval(()=>{
+
+
+let m=document.createElement("div");
+
+m.className="meteor";
+
+m.style.top=Math.random()*200+"px";
+
+document.body.appendChild(m);
+
+
+setTimeout(()=>{
+
+m.remove();
+
+},2000);
+
+
+},3000);
+
+
+
+// музыка
+
+function music(){
+
+let audio=document.getElementById("song");
+
+audio.play();
+
+alert("Музыка включена ❤️");
+
+}
+
+
+</script
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Для любимой ❤️</title>
+
+<style>
+body{
+    background:linear-gradient(135deg,#ff4d88,#6a00ff);
+    color:white;
+    text-align:center;
+    font-family:Arial;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.box{
+    background:rgba(255,255,255,.2);
+    padding:40px;
+    border-radius:30px;
+}
+
+h1{
+    font-size:45px;
+}
+
+button{
+    padding:15px 30px;
+    border:0;
+    border-radius:30px;
+    background:#ff1744;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.heart{
+    font-size:80px;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.2);
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<div class="heart">❤️</div>
+
+<h1>Для моей любимой</h1>
+
+<p>
+Ты самая лучшая ❤️
+</p>
+
+<button onclick="playMusic()">
+🎵 Включить музыку
+</button>
+
+</div>
+
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+function playMusic(){
+
+let song=document.getElementById("music");
+
+if(song.paused){
+    song.play();
+    alert("Музыка включена ❤️");
+}
+else{
+    song.pause();
+    alert("Музыка выключена");
+}
+
+}
+
+</script>
+
+
+</body>
+</html>
